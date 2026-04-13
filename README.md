@@ -4,8 +4,8 @@ Production-grade starter architecture for generating high-engagement LinkedIn an
 
 ## What This System Does
 
-- Uses Claude for strategic content writing
-- Uses Gemini for optional image generation
+- Uses local Ollama for strategic content writing
+- Uses local image adapter (with premium fallback renderer)
 - Exports markdown captions, snapshots, and publishing-ready packages
 - Stores drafts in a human review queue
 - Provides a Streamlit dashboard for approve/reject flow
@@ -15,8 +15,8 @@ Production-grade starter architecture for generating high-engagement LinkedIn an
 ## V1 Stack
 
 - Python
-- Anthropic Claude API
-- Google Gemini API
+- Ollama (qwen2.5:7b)
+- Local image adapter (FLUX/SD-ready)
 - Streamlit dashboard
 - JSON + Markdown file outputs
 
@@ -43,14 +43,16 @@ sponzo-marketing-agent/
 1. Create and activate virtual environment.
 2. Install dependencies.
 3. Create `.env` from `.env.example`.
-4. Generate a draft.
-5. Run dashboard and approve/reject.
+4. Start Ollama server.
+5. Generate a draft.
+6. Run dashboard and approve/reject.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+ollama serve
 python main.py --topic "Creator trust playbook" --platform linkedin --generate-image
 streamlit run dashboard/app.py
 ```
@@ -84,7 +86,16 @@ See `.env.example` for all variables. Required keys:
 
 - `OLLAMA_BASE_URL`
 - `OLLAMA_MODEL`
+- `OLLAMA_TIMEOUT_SECONDS`
 - `LOCAL_IMAGE_PROVIDER` and `LOCAL_IMAGE_ENDPOINT` (only when image provider is enabled)
+
+## Stable Usage Routine
+
+1. Start local model runtime: `ollama serve`
+2. Verify health quickly: `python main.py --healthcheck`
+3. Generate from dashboard `Generate` tab (or CLI as fallback)
+4. Approve/reject from `Approval Queue`
+5. Use `Saved` tab for approved content review
 
 ## Beginner-Friendly Architecture Notes
 
