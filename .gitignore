@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.DS_Store
+
+# Runtime outputs
+logs/*.log
+outputs/approved/*
+outputs/rejected/*
+outputs/markdown/*
+outputs/images/*
+outputs/pending/*
+!outputs/**/.gitkeep
+
+# Memory snapshots
+memory/topic_memory.json
+!memory/topic_memory.seed.json

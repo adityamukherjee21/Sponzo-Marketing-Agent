@@ -1,0 +1,17 @@
+{
+  "topics": {
+    "creator trust stories": {
+      "engagement_score": 0.82,
+      "wins": 3,
+      "runs": 4
+    },
+    "sponsor roi playbooks": {
+      "engagement_score": 0.76,
+      "wins": 2,
+      "runs": 3
+    }
+  },
+  "notes": [
+    "Import these examples into memory/topic_memory.json to bootstrap early strategy."
+  ]
+}
