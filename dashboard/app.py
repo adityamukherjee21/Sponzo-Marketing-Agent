@@ -268,45 +268,109 @@ def main() -> None:
 
         platform_options = ["linkedin", "instagram"]
         audience_options = [
-            "creators_and_sponsors",
-            "creators",
-            "sponsors",
-            "student_creators",
-            "startup_founders",
-            "custom",
+            {
+                "value": "creators_and_sponsors",
+                "label": "Primary: Creator + Brand Matchmaking",
+            },
+            {
+                "value": "brand_marketers",
+                "label": "Primary: Brand Marketing Teams",
+            },
+            {
+                "value": "creators",
+                "label": "Primary: Creators and Influencers",
+            },
+            {
+                "value": "startup_founders",
+                "label": "Secondary: Startup Founders",
+            },
+            {
+                "value": "investors",
+                "label": "Secondary: Investors and Advisors",
+            },
+            {
+                "value": "general_audience",
+                "label": "Secondary: General Audience",
+            },
+            {
+                "value": "custom",
+                "label": "Custom Audience",
+            },
         ]
         goal_options = [
-            "platform_credibility_and_trust",
-            "creator_awareness",
-            "sponsor_engagement",
-            "thought_leadership",
-            "launch_momentum",
-            "custom",
+            {
+                "value": "platform_credibility_and_trust",
+                "label": "Build Platform Trust and Credibility",
+            },
+            {
+                "value": "creator_acquisition",
+                "label": "Increase Creator Sign-ups",
+            },
+            {
+                "value": "brand_acquisition",
+                "label": "Increase Brand Sign-ups",
+            },
+            {
+                "value": "campaign_activation",
+                "label": "Drive Campaign Activations",
+            },
+            {
+                "value": "thought_leadership",
+                "label": "Strengthen Founder and Brand Authority",
+            },
+            {
+                "value": "community_awareness",
+                "label": "Grow Awareness in Student and Creator Communities",
+            },
+            {
+                "value": "custom",
+                "label": "Custom Goal",
+            },
         ]
 
         with st.form("generate_form", clear_on_submit=False):
             topic = st.text_input("Topic", placeholder="Enter campaign topic...")
             platform = st.selectbox("Platform", platform_options)
 
-            audience_choice = st.selectbox("Audience", audience_options, index=0)
+            audience_choice = st.selectbox(
+                "Primary/Secondary Audience",
+                audience_options,
+                index=0,
+                format_func=lambda option: str(option["label"]),
+            )
             audience_custom = ""
-            if audience_choice == "custom":
-                audience_custom = st.text_input("Custom audience", placeholder="e.g., B2B sponsor managers")
+            if audience_choice["value"] == "custom":
+                audience_custom = st.text_input(
+                    "Custom audience",
+                    placeholder="e.g., campus creator clubs and brand partnerships leads",
+                )
 
-            goal_choice = st.selectbox("Goal", goal_options, index=0)
+            goal_choice = st.selectbox(
+                "Content Goal",
+                goal_options,
+                index=0,
+                format_func=lambda option: str(option["label"]),
+            )
             goal_custom = ""
-            if goal_choice == "custom":
-                goal_custom = st.text_input("Custom goal", placeholder="e.g., improve sponsor trial signups")
+            if goal_choice["value"] == "custom":
+                goal_custom = st.text_input(
+                    "Custom goal",
+                    placeholder="e.g., increase qualified brand inquiries from LinkedIn",
+                )
 
             generate_image = st.checkbox("Generate image", value=True)
             submitted = st.form_submit_button("Run Generation", type="primary", use_container_width=True)
 
         if submitted:
             resolved_audience = (
-                audience_custom.strip() if audience_choice == "custom" else audience_choice
+                audience_custom.strip()
+                if audience_choice["value"] == "custom"
+                else audience_choice["value"]
             ) or settings.default_audience
             resolved_goal = (
-                goal_custom.strip() if goal_choice == "custom" else goal_choice
+                goal_custom.strip()
+                if goal_choice["value"] == "custom"
+                else goal_choice["value"]
             ) or settings.default_goal
 
             if not topic.strip():
